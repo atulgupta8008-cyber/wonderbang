@@ -1,0 +1,4 @@
+// The creature that lives in the town before you've drawn one. Made by scripts/starter.mjs: a drawing, and the walk it learned.
+export const STARTERS = [
+  'AQdCaXNjdWl0EocVuX23g7KJoJOFmHWZWJZBjjmJNIMyfTR3OXFBbFhkdmGTZKpssnG3d7l9hxDfWN5d2GjOb7pxrWylY6JXo1KpR7NAwT7OQNhH3lLfWIoCpXOvaYcENnEoXyZLMD-LAkmURa2LAmSWZa-LAoyWi6-LAqWRqq1LAkW5S7pLAmW7bLtLAou7krtLAqu6sbkJA61GpFijaQcCX3ZgdwkCeIJ6gwYCjHONdAYCS4BMgAcC3VjfWQHBUFCEgnY9XFlfgMxlq5N0hMDrjYyMpat8pIswnHOeU7NTIcdjUE99UGp95pZquFy8ZxF0h5e5zHutlyaFmt61h8SXNl9tRlZLc0-WUYEvgG1ilsY',
+];

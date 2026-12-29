@@ -1,0 +1,18 @@
+name: Keep the AI server awake
+
+on:
+  schedule:
+    # Every 10 minutes (Render's free plan sleeps after 15 minutes without visitors)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    # Does nothing until the repository variable RENDER_BACKEND_URL is set
+    if: vars.RENDER_BACKEND_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the health page
+        env:
+          BACKEND_URL: ${{ vars.RENDER_BACKEND_URL }}
+        run: curl -s -m 30 "${BACKEND_URL%/}/health" || true

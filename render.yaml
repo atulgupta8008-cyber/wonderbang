@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: wonderbang-api
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: jarvis_system
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      # Same AI keys as Jarvis
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      # The NEW Supabase project
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      # The new site's address, for example https://wonderbang.vercel.app
+      - key: JARVIS_ALLOWED_ORIGINS
+        sync: false
+      # Render invents a private password; read it in the Environment tab
+      - key: ADMIN_KEY
+        generateValue: true
+      # Optional: a new key from web3forms.com, for the feedback form
+      - key: WEB3FORMS_ACCESS_KEY
+        sync: false
